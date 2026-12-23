@@ -29,6 +29,7 @@
 
 import argparse
 import configparser
+import difflib
 import fnmatch
 import hashlib
 import io
@@ -252,6 +253,12 @@ def load_json(name):
         return json.load(f)
 
 
+# Claves que entiende cada sección de sources.ini.
+SECTION_KEYS = ('repo', 'branch', 'pattern', 'folder', 'oficial', 'ficheros',
+                'tags', 'target', 'mra', 'mra_folder')
+OFFICIAL_KEYS = ('files',)
+
+
 def build(db_url):
     cfg = configparser.ConfigParser(inline_comment_prefixes=(';', '#'))
     cfg.optionxform = str
@@ -264,6 +271,14 @@ def build(db_url):
     with tempfile.TemporaryDirectory() as work:
         for section in cfg.sections():
             s = cfg[section]
+            # Una clave mal escrita (p. ej. "official" por "oficial") no da error
+            # en configparser y se ignora sin más: se avisa.
+            known = OFFICIAL_KEYS if section == OFFICIAL_SECTION else SECTION_KEYS
+            for key in s:
+                if key not in known:
+                    near = difflib.get_close_matches(key, known, 1)
+                    errors.append(f'[{section}] clave desconocida "{key}"'
+                                  + (f' (¿"{near[0]}"?)' if near else '') + ': se ignora')
             if section == OFFICIAL_SECTION:
                 try:
                     copy_official(ini_list(s.get('files')), files, folders)

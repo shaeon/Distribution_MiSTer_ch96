@@ -154,3 +154,9 @@ usb1 host con `disable-over-current`, puentes FPGA, `flags-sram` en OCRAM, i2c2 
 - [TS2068] pasa de Maverick-Shark/TS2068_MiSTer (rama ch96) a shaeon/TS2068_MiSTer_ch96, cuyo
   build_ch96.yml deja releases/TS2068_AAAAMMDD_ch96.rbf. Mientras ese repo no tenga ningún .rbf en
   releases/, build_db.py avisa y el TS2068 sale de la base de datos (el Downloader lo borraría de la SD).
+
+## C16, SNES y claves mal escritas (23/12/2026)
+- [C16] de Maverick (pull #1): Chameleon96-devel/C16_MiSTer_ch96, rama ch96.
+- [SNES]: "official" -> "oficial"; con la clave mal escrita no se copiaba games/SNES/boot1.rom.
+- build_db.py avisa de las claves de sources.ini que no conoce y sugiere la más parecida. Al añadir
+  una clave nueva al script hay que ponerla también en SECTION_KEYS.
