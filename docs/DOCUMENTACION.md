@@ -234,7 +234,7 @@ Cada sección es un core:
 [ao486]
 repo    = teiram/ao486_MiSTer_ch96
 branch  = master          ; opcional: por defecto la rama principal
-folder  = _Computer       ; opcional: por defecto _Computer (_Arcade/cores en los arcades)
+folder  = _Computer       ; opcional: por defecto _Computer (_Arcade/cores en los arcades); consolas: _Console
 oficial = games/AO486/*   ; opcional: ficheros de apoyo copiados de la distribución oficial
 ```
 
@@ -248,6 +248,12 @@ oficial = games/AO486/*   ; opcional: ficheros de apoyo copiados de la distribuc
   enseña el sufijo; el `_ch96` delante de la fecha sí saldría en el nombre. Cuando sale una fecha
   nueva el Downloader borra la anterior (y en las SD con los nombres sin `_ch96` de antes del
   25/11/2026, los cambia solo en el siguiente `update`).
+- **Consolas**: hay que poner `folder = _Console`; sin `folder`, el core va a `_Computer`.
+- `oficial`: la carpeta de `games/` es la del nombre interno del core (el primero de `CONF_STR`), que
+  no siempre es el de la sección: `games/ATARI800/*` para Atari800, `games/Spectrum/*` para ZX-Spectrum.
+- Avisos: `build_db.py` acaba con una línea `AVISO:` por cada problema (core sin `.rbf`, ruta que no
+  está en la distribución oficial o clave mal escrita, como `official` por `oficial`). No detienen la
+  generación, así que conviene mirarlos en el log del workflow al añadir un core.
 - Las URL quedan fijadas al commit (`raw.githubusercontent.com/<repo>/<sha>/releases/...`).
 - **Arcades**: si la sección empieza por `Arcade-`, el `.rbf` va a `_Arcade/cores/` **sin el
   `Arcade-`** (`Galaga_20261120_ch96.rbf`: `<rbf>galaga</rbf>` en los `.mra` busca `galaga_*.rbf`, `mra_loader.cpp`), y
@@ -327,7 +333,12 @@ Cores actuales:
 
 | Sección | Repositorio |
 |---|---|
-| ao486, Amstrad, Amstrad-PCW, BBCMicro, MicroBee, PET2001, SharpMZ | `teiram/<core>_MiSTer_ch96` |
+| ao486, Amstrad, Amstrad-PCW, BBCMicro, C64, MicroBee, PET2001, SharpMZ | `teiram/<core>_MiSTer_ch96` |
+| MSX | `teiram/MSX_MiSTer_ch96`; no arranca sin un ROM PACK (`.msx`) en `games/MSX/`, que se genera con el UpdateAll de su repositorio y lo pone cada uno |
+| Atari800 | `teiram/Atari800_MiSTer_ch96`; ficheros de apoyo en `games/ATARI800/` |
+| ZX-Spectrum | `teiram/ZX-Spectrum_MiSTer_ch96`; ficheros de apoyo en `games/Spectrum/` |
+| Svi328 | `teiram/SVI328_MiSTer_ch96` |
+| SNES | `teiram/SNES_MiSTer_ch96`, `folder = _Console` |
 | TI-99_4A | `teiram/TI-99_4A_MiSTer_ch96` (`pattern = Ti994a_*_ch96.rbf`) |
 | Microtan65 | `teiram/Microtan65_ch96` |
 | Arcade-Galaga, Arcade-Gaplus, Arcade-QBert | `teiram/Arcade-<core>_MiSTer_ch96` |

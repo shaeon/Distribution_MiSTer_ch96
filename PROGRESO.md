@@ -41,7 +41,7 @@ usb1 host con `disable-over-current`, puentes FPGA, `flags-sram` en OCRAM, i2c2 
 - [x] Actualizador: repo Distribution_MiSTer_ch96 con db.json.zip propio (db_id distribution_mister)
       y downloader.ini en la SD. Probado con el Downloader real en modo PC: instala cores, menu.rbf y
       MiSTer, y borra la versión vieja de un core al salir una nueva.
-- [ ] Subir el repo a github.com/shaeon/Distribution_MiSTer_ch96 y lanzar el workflow Release.
+- [x] Subir el repo a github.com/shaeon/Distribution_MiSTer_ch96 y lanzar el workflow Release.
 - [ ] Probar en la placa la actualización de Linux (en modo PC el Downloader no la hace).
 - [ ] WiFi integrada (BCM4343W por SDIO hacia la FPGA): necesita un controlador SDIO en la FPGA. De momento, WiFi USB.
 - [x] Red USB por cable: ch96/kernel.fragment (RTL8152/8153/8156, ASIX, AX88179, CDC ECM/NCM, RNDIS) + firmware rtl_nic en el linux.img (ampliado 16 MB). SSH ya venía en el linux.img (root / 1).
@@ -146,8 +146,7 @@ usb1 host con `disable-over-current`, puentes FPGA, `flags-sram` en OCRAM, i2c2 
   sin BIOS. Se copian de SW/ROMs/ del repo de Aitor a games/PCXT/ (pcxt_xtsergey, pcxt_pcxt31, ide_xtl y
   BASICA/) y pcxt_xtsergey.rom también como boot0.rom: Main_MiSTer la carga en la ranura 0 (PCXT BIOS)
   si no hay otra elegida en el OSD (user_io.cpp). boot1..3.rom no valen: van también a la ranura 0.
-- [ ] Falta que Aitor suba releases/PCXT_AAAAMMDD_ch96.rbf (hoy releases/ solo tiene .gitkeep); hasta
-      entonces build_db.py avisa y solo publica las ROMs.
+- [x] releases/PCXT_20261127_ch96.rbf subido por Aitor y publicado.
 - [ ] hd_image.zip (FreeDOS, 26 MB, games/PCXT del repo) no se publica: hay que descomprimirlo a mano.
 
 ## TS2068 propio (27/11/2026)
@@ -160,3 +159,7 @@ usb1 host con `disable-over-current`, puentes FPGA, `flags-sram` en OCRAM, i2c2 
 - [SNES]: "official" -> "oficial"; con la clave mal escrita no se copiaba games/SNES/boot1.rom.
 - build_db.py avisa de las claves de sources.ini que no conoce y sugiere la más parecida. Al añadir
   una clave nueva al script hay que ponerla también en SECTION_KEYS.
+- Revisión: db.json.zip publicado = generado de nuevo (92 ficheros, mismos hashes).
+- [Atari800] y [ZX-Spectrum]: "oficial" apuntaba a carpetas que no existen; son games/ATARI800/* y
+  games/Spectrum/* (nombre interno del core). Con el arreglo, 104 ficheros y ningún AVISO.
+- Documentación: C64, MSX, Atari800, ZX-Spectrum, Svi328 y SNES en la tabla de cores; consolas y avisos.

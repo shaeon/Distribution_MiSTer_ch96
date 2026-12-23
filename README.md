@@ -67,7 +67,7 @@ Añade una sección en `sources.ini` y haz push:
 [ao486]
 repo    = teiram/ao486_MiSTer_ch96
 branch  = master          ; opcional: por defecto la rama principal
-folder  = _Computer       ; opcional: por defecto _Computer
+folder  = _Computer       ; opcional: por defecto _Computer (consolas: _Console)
 oficial = games/AO486/*   ; opcional: ficheros de apoyo de la distribución oficial
 ```
 
@@ -80,6 +80,13 @@ del mismo commit a `_Arcade/`. Las ROMs (`games/mame/*.zip`) las pone cada uno.
 [Arcade-Galaga]
 repo    = teiram/Arcade-Galaga_MiSTer_ch96
 ```
+
+**Consolas**: hay que añadir `folder = _Console`; si no, el core va a
+`_Computer`.
+
+En `oficial`, la carpeta es la de `games/` en MiSTer, que no siempre se llama
+como la sección (`games/Spectrum/*` para ZX-Spectrum). Si algo está mal escrito,
+`build_db.py` lo dice con un `AVISO:` en el log del workflow.
 
 El nombre de la sección es el del core. El workflow busca en `releases/` el
 `ao486_AAAAMMDD_ch96.rbf` (o `ao486_ch96_AAAAMMDD.rbf`) más reciente. Las
@@ -188,8 +195,9 @@ sources.ini                 cores publicados
 downloader.ini              el que va en la raíz de la SD
 db.json.zip                 base de datos (la genera el workflow)
 linux.json, system.json     última release_ch96 (los genera el workflow)
-ch96/                       DTS, kernel.fragment, parche de U-Boot, MiSTer.ini,
-                            kernel_versions.txt
+ch96/                       DTS, kernel.fragment, parches de U-Boot y de Main,
+                            MiSTer.ini, kernel_versions.txt
+ch96/Scripts/               scripts propios de la ch96 (update_extras.sh)
 ch96/mrfusion/              /init y LEEME.txt del instalador
 tools/build_db.py           genera db.json.zip
 tools/build_release.sh      genera release_ch96_AAAAMMDD.7z
@@ -202,8 +210,10 @@ tools/mk_mister_ch96_sd.sh  crea la SD directamente en la tarjeta
 
 - Port de MiSTer a la Chameleon96 (Main, menú, U-Boot, kernel): Manuel Teira
   ([teiram](https://github.com/teiram)).
-- Cores para la Chameleon96: Maverick ([Maverick-Shark](https://github.com/Maverick-Shark))
-  y sus autores originales.
+- Cores para la Chameleon96: Manuel Teira, Maverick
+  ([Maverick-Shark](https://github.com/Maverick-Shark)), Aitor
+  ([aitorgomez-net](https://github.com/aitorgomez-net), PCXT), Shaeon (Carlos
+  Palmero) y sus autores originales.
 - MiSTer: Alexey Melnikov (Sorgelig) y colaboradores. Downloader: José Manuel
   Barroso (theypsilon). Mr. Fusion, en el que se basa el instalador: Michael
   Smith y colaboradores.
