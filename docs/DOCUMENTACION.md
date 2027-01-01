@@ -266,6 +266,8 @@ oficial = games/AO486/*   ; opcional: ficheros de apoyo copiados de la distribuc
   lo que se publicó de él la última vez y los demás se actualizan. Las URL van fijadas a un commit, así
   que siguen valiendo aunque el fichero se borre de la rama; solo dejan de valer si se borra el
   repositorio entero. Lo mismo si no se puede descargar la base de datos oficial.
+- **Pull requests**: solo `sources.ini` (y la documentación), nunca `db.json.zip`: lo regenera el workflow
+  al fusionar, y es binario, así que da conflicto. El workflow no se ejecuta en los forks.
 - **Para quitar un core** hay que borrar su sección de `sources.ini`: el Downloader lo borrará de las SD.
 - Avisos: cada problema sale con `AVISO:` en el log y en la página de la ejecución del workflow (core que
   se ha conservado y por qué, ruta que no está en la oficial, clave mal escrita...). Conviene mirarlos al

@@ -193,3 +193,7 @@ usb1 host con `disable-over-current`, puentes FPGA, `flags-sram` en OCRAM, i2c2 
   .rbf, base de datos oficial caída y GitHub caído del todo; no desaparece ningún fichero.
 - Quitadas las líneas "oficial" que no copiaban nada: [NeXT] (no está en la oficial) y [ao486-GUS]
   (games/ao486/* -> games/AO486/*). Sin ellas no sale ningún aviso.
+
+## Conflictos de db.json.zip en los pull (1/1/2027)
+- El workflow corría también en el fork de Maverick y su db.json.zip entraba en el pull #8. Ahora db.yml
+  solo se ejecuta en shaeon/Distribution_MiSTer_ch96.

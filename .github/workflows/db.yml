@@ -12,7 +12,6 @@ on:
       - linux.json
       - system.json
       - tools/build_db.py
-      - tools/build_db.py
   schedule:
     - cron: '17 */6 * * *'
   workflow_dispatch:
@@ -28,6 +27,9 @@ concurrency:
 
 jobs:
   db:
+    # En los forks no: subirían su propio db.json.zip, que daría conflicto al
+    # hacer un pull request.
+    if: github.repository == 'shaeon/Distribution_MiSTer_ch96'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
